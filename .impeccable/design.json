@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T22:25:25.957Z",
+  "title": "Design System: An AI layer for treaty underwriting",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(22.2% 0.004 84.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 84.6)",
+          "oklch(25.0% 0.004 84.6)",
+          "oklch(35.0% 0.004 84.6)",
+          "oklch(45.0% 0.004 84.6)",
+          "oklch(55.0% 0.004 84.6)",
+          "oklch(70.0% 0.004 84.6)",
+          "oklch(85.0% 0.004 84.6)",
+          "oklch(95.0% 0.004 84.6)"
+        ]
+      },
+      "ink-text": {
+        "role": "neutral",
+        "displayName": "Ink Text",
+        "canonical": "oklch(21.8% 0.000 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 0)",
+          "oklch(25.0% 0.000 0)",
+          "oklch(35.0% 0.000 0)",
+          "oklch(45.0% 0.000 0)",
+          "oklch(55.0% 0.000 0)",
+          "oklch(70.0% 0.000 0)",
+          "oklch(85.0% 0.000 0)",
+          "oklch(95.0% 0.000 0)"
+        ]
+      },
+      "muted-text": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "oklch(23.5% 0.000 0 / 0.72)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 0)",
+          "oklch(25.0% 0.000 0)",
+          "oklch(35.0% 0.000 0)",
+          "oklch(45.0% 0.000 0)",
+          "oklch(55.0% 0.000 0)",
+          "oklch(70.0% 0.000 0)",
+          "oklch(85.0% 0.000 0)",
+          "oklch(95.0% 0.000 0)"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "oklch(52.6% 0.012 81.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 81.8)",
+          "oklch(25.0% 0.012 81.8)",
+          "oklch(35.0% 0.012 81.8)",
+          "oklch(45.0% 0.012 81.8)",
+          "oklch(55.0% 0.012 81.8)",
+          "oklch(70.0% 0.012 81.8)",
+          "oklch(85.0% 0.012 81.8)",
+          "oklch(95.0% 0.012 81.8)"
+        ]
+      },
+      "page-white": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "oklch(100.0% 0.000 0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 0)",
+          "oklch(25.0% 0.000 0)",
+          "oklch(35.0% 0.000 0)",
+          "oklch(45.0% 0.000 0)",
+          "oklch(55.0% 0.000 0)",
+          "oklch(70.0% 0.000 0)",
+          "oklch(85.0% 0.000 0)",
+          "oklch(95.0% 0.000 0)"
+        ]
+      },
+      "desk-beige": {
+        "role": "neutral",
+        "displayName": "Desk Beige",
+        "canonical": "oklch(96.4% 0.005 95.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 95.1)",
+          "oklch(25.0% 0.005 95.1)",
+          "oklch(35.0% 0.005 95.1)",
+          "oklch(45.0% 0.005 95.1)",
+          "oklch(55.0% 0.005 95.1)",
+          "oklch(70.0% 0.005 95.1)",
+          "oklch(85.0% 0.005 95.1)",
+          "oklch(95.0% 0.005 95.1)"
+        ]
+      },
+      "thumb-stone": {
+        "role": "neutral",
+        "displayName": "Thumb Stone",
+        "canonical": "oklch(94.0% 0.007 88.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 88.6)",
+          "oklch(25.0% 0.007 88.6)",
+          "oklch(35.0% 0.007 88.6)",
+          "oklch(45.0% 0.007 88.6)",
+          "oklch(55.0% 0.007 88.6)",
+          "oklch(70.0% 0.007 88.6)",
+          "oklch(85.0% 0.007 88.6)",
+          "oklch(95.0% 0.007 88.6)"
+        ]
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "oklch(46.0% 0.096 252.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.096 252.3)",
+          "oklch(25.0% 0.096 252.3)",
+          "oklch(35.0% 0.096 252.3)",
+          "oklch(45.0% 0.096 252.3)",
+          "oklch(55.0% 0.096 252.3)",
+          "oklch(70.0% 0.096 252.3)",
+          "oklch(85.0% 0.096 252.3)",
+          "oklch(95.0% 0.096 252.3)"
+        ]
+      },
+      "judgement-red": {
+        "role": "primary",
+        "displayName": "Judgement Red",
+        "canonical": "oklch(50.1% 0.182 22.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.160 22.7)",
+          "oklch(25.0% 0.160 22.7)",
+          "oklch(35.0% 0.160 22.7)",
+          "oklch(45.0% 0.160 22.7)",
+          "oklch(55.0% 0.160 22.7)",
+          "oklch(70.0% 0.160 22.7)",
+          "oklch(85.0% 0.160 22.7)",
+          "oklch(95.0% 0.160 22.7)"
+        ]
+      },
+      "margin-copper": {
+        "role": "secondary",
+        "displayName": "Margin Copper",
+        "canonical": "oklch(58.8% 0.125 53.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.125 53.5)",
+          "oklch(25.0% 0.125 53.5)",
+          "oklch(35.0% 0.125 53.5)",
+          "oklch(45.0% 0.125 53.5)",
+          "oklch(55.0% 0.125 53.5)",
+          "oklch(70.0% 0.125 53.5)",
+          "oklch(85.0% 0.125 53.5)",
+          "oklch(95.0% 0.125 53.5)"
+        ]
+      },
+      "margin-copper-on-ink": {
+        "role": "secondary",
+        "displayName": "Margin Copper on Ink",
+        "canonical": "oklch(69.1% 0.134 56.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.134 56.9)",
+          "oklch(25.0% 0.134 56.9)",
+          "oklch(35.0% 0.134 56.9)",
+          "oklch(45.0% 0.134 56.9)",
+          "oklch(55.0% 0.134 56.9)",
+          "oklch(70.0% 0.134 56.9)",
+          "oklch(85.0% 0.134 56.9)",
+          "oklch(95.0% 0.134 56.9)"
+        ]
+      },
+      "state-rust": {
+        "role": "tertiary",
+        "displayName": "State Rust",
+        "canonical": "oklch(55.8% 0.136 40.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.136 40.2)",
+          "oklch(25.0% 0.136 40.2)",
+          "oklch(35.0% 0.136 40.2)",
+          "oklch(45.0% 0.136 40.2)",
+          "oklch(55.0% 0.136 40.2)",
+          "oklch(70.0% 0.136 40.2)",
+          "oklch(85.0% 0.136 40.2)",
+          "oklch(95.0% 0.136 40.2)"
+        ]
+      },
+      "state-green": {
+        "role": "tertiary",
+        "displayName": "State Green",
+        "canonical": "oklch(52.6% 0.097 148.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.097 148.3)",
+          "oklch(25.0% 0.097 148.3)",
+          "oklch(35.0% 0.097 148.3)",
+          "oklch(45.0% 0.097 148.3)",
+          "oklch(55.0% 0.097 148.3)",
+          "oklch(70.0% 0.097 148.3)",
+          "oklch(85.0% 0.097 148.3)",
+          "oklch(95.0% 0.097 148.3)"
+        ]
+      },
+      "state-ochre": {
+        "role": "tertiary",
+        "displayName": "State Ochre",
+        "canonical": "oklch(53.1% 0.103 81.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.103 81.3)",
+          "oklch(25.0% 0.103 81.3)",
+          "oklch(35.0% 0.103 81.3)",
+          "oklch(45.0% 0.103 81.3)",
+          "oklch(55.0% 0.103 81.3)",
+          "oklch(70.0% 0.103 81.3)",
+          "oklch(85.0% 0.103 81.3)",
+          "oklch(95.0% 0.103 81.3)"
+        ]
+      },
+      "engine-text": {
+        "role": "neutral",
+        "displayName": "Engine Text",
+        "canonical": "oklch(95.5% 0.007 88.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 88.6)",
+          "oklch(25.0% 0.007 88.6)",
+          "oklch(35.0% 0.007 88.6)",
+          "oklch(45.0% 0.007 88.6)",
+          "oklch(55.0% 0.007 88.6)",
+          "oklch(70.0% 0.007 88.6)",
+          "oklch(85.0% 0.007 88.6)",
+          "oklch(95.0% 0.007 88.6)"
+        ]
+      },
+      "engine-muted": {
+        "role": "neutral",
+        "displayName": "Engine Muted",
+        "canonical": "oklch(95.5% 0.007 88.6 / 0.66)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 88.6)",
+          "oklch(25.0% 0.007 88.6)",
+          "oklch(35.0% 0.007 88.6)",
+          "oklch(45.0% 0.007 88.6)",
+          "oklch(55.0% 0.007 88.6)",
+          "oklch(70.0% 0.007 88.6)",
+          "oklch(85.0% 0.007 88.6)",
+          "oklch(95.0% 0.007 88.6)"
+        ]
+      },
+      "strand-grey": {
+        "role": "neutral",
+        "displayName": "Strand Grey",
+        "canonical": "oklch(77.1% 0.015 84.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 84.6)",
+          "oklch(25.0% 0.015 84.6)",
+          "oklch(35.0% 0.015 84.6)",
+          "oklch(45.0% 0.015 84.6)",
+          "oklch(55.0% 0.015 84.6)",
+          "oklch(70.0% 0.015 84.6)",
+          "oklch(85.0% 0.015 84.6)",
+          "oklch(95.0% 0.015 84.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single hero headline per view."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headlines, often two lines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The six views and architecture sub-sections."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Hero subline only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running copy, max 70ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase meta labels and drawing kickers. Short labels only."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Numbers, dates, percentages. Never prose."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "'monday club' in the bar only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hairline-ring",
+        "value": "0 0 0 1px rgba(0,0,0,.06)",
+        "purpose": "Edges of screenshots inside a beige frame."
+      },
+      {
+        "name": "device-ring",
+        "value": "0 0 0 2px #C4C4C8",
+        "purpose": "Hero device frame only."
+      },
+      {
+        "name": "inset-ring-on-ink",
+        "value": "inset 0 0 0 1px rgba(255,255,255,.1)",
+        "purpose": "View switch and panels on ink."
+      },
+      {
+        "name": "bar-material",
+        "value": "saturate(1.4) blur(14px)",
+        "purpose": "backdrop-filter of the sticky bar, over rgba(255,255,255,.86) or rgba(28,27,25,.82)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "View switch thumb and state changes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "View fade, bar, thumb, pulse and orb animations switch off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "source",
+        "value": "1440px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "sm",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Closing call to action on the desk view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a fit call</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:#1A1A1A;color:#fff;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none;transition:background .2s ease-out}.ds-btn-primary:hover{background:#1C1B19}.ds-btn-primary:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button on Ink",
+      "kind": "button",
+      "refersTo": "button-primary-on-ink",
+      "description": "Closing call to action in the engine room.",
+      "html": "<div class=\"ds-ink\"><a class=\"ds-btn-primary-ink\" href=\"#\">Book a fit call</a></div>",
+      "css": ".ds-ink{background:#1C1B19;padding:24px}.ds-btn-primary-ink{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:#F2F0EB;color:#1C1B19;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none}.ds-btn-primary-ink:hover{background:#fff}.ds-btn-primary-ink:focus-visible{outline:2px solid #D9843F;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Opens the clickable prototype.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Open the prototype →</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(0,0,0,.16);background:transparent;color:#1A1A1A;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none;transition:border-color .2s ease-out}.ds-btn-secondary:hover{border-color:rgba(0,0,0,.4)}.ds-btn-secondary:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
+    },
+    {
+      "name": "View Switch",
+      "kind": "nav",
+      "refersTo": "view-switch",
+      "description": "Segmented pill in the sticky bar that moves between the desk and the engine room.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Read this case\"><button class=\"ds-seg-btn is-on\" aria-pressed=\"true\">as the underwriter</button><button class=\"ds-seg-btn\" aria-pressed=\"false\">as the architect</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#1C1B19;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.ds-seg-btn{border:0;cursor:pointer;padding:8px 16px;border-radius:999px;background:transparent;color:rgba(242,240,235,.72);font:400 15px 'Source Sans 3', system-ui, sans-serif;transition:background .25s cubic-bezier(.22,1,.36,1),color .25s}.ds-seg-btn.is-on{background:#EDEBE6;color:#1C1B19;font-weight:600}.ds-seg-btn:hover:not(.is-on){color:#F2F0EB}.ds-seg-btn:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
+    },
+    {
+      "name": "Visual Container",
+      "kind": "card",
+      "refersTo": "visual-container",
+      "description": "Beige frame for a prototype screenshot; the screen bleeds off the bottom-right edge.",
+      "html": "<figure class=\"ds-visual\"><div class=\"ds-visual-screen\"><span class=\"ds-ai\">AI summary</span><span class=\"ds-line\"></span><span class=\"ds-line short\"></span></div></figure>",
+      "css": ".ds-visual{margin:0;width:320px;height:180px;overflow:hidden;border-radius:20px;background:#F4F3EF;padding:40px 0 0 40px;box-sizing:border-box}.ds-visual-screen{height:100%;border-radius:8px 0 0 0;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);padding:16px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}.ds-ai{font:600 12px 'Source Sans 3', system-ui, sans-serif;color:#B5652A}.ds-line{height:8px;border-radius:4px;background:#EDEBE6}.ds-line.short{width:60%}"
+    },
+    {
+      "name": "Architecture Panel",
+      "kind": "custom",
+      "refersTo": "architecture-panel",
+      "description": "Engine-room drawing: 24px panel, 16px boxes, curved strands, copper only on AI output.",
+      "html": "<div class=\"ds-arch\"><div class=\"ds-box\">Outlook<small>mail with broker</small></div><svg class=\"ds-strand\" viewBox=\"0 0 80 40\" aria-hidden=\"true\"><path d=\"M0 20 C 30 20, 50 6, 80 6\" fill=\"none\" stroke=\"#B9B4AA\" stroke-width=\"1.5\"/><circle cx=\"80\" cy=\"6\" r=\"3\" fill=\"#B9B4AA\"/></svg><div class=\"ds-box ds-layer\">The layer<small class=\"ds-ready\">READY</small></div></div>",
+      "css": ".ds-arch{display:flex;align-items:center;gap:0;padding:24px;border-radius:24px;background:#1C1B19;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:400 14px 'Work Sans', system-ui, sans-serif;color:#F2F0EB}.ds-box{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.ds-box small{font-size:12px;color:rgba(242,240,235,.66)}.ds-layer{font-family:Lora, Georgia, serif;font-size:16px}.ds-strand{width:80px;height:40px}.ds-ready{font:400 11px 'JetBrains Mono', ui-monospace, monospace!important;letter-spacing:.06em;color:#D9843F!important}"
+    },
+    {
+      "name": "Meta Row",
+      "kind": "custom",
+      "refersTo": "meta-row",
+      "description": "Hero facts: uppercase label left, value right, hairline rules.",
+      "html": "<dl class=\"ds-meta\"><dt>Industry</dt><dd>Reinsurance, property treaty</dd><dt>Role of AI</dt><dd>A layer over existing tools. Reads, summarises, compares, links. Never decides.</dd></dl>",
+      "css": ".ds-meta{display:grid;grid-template-columns:160px 1fr;margin:0;font:400 15px 'Work Sans', system-ui, sans-serif;color:#1A1A1A;max-width:640px}.ds-meta dt,.ds-meta dd{margin:0;padding:12px 0;border-top:1px solid rgba(0,0,0,.08)}.ds-meta dt{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:rgba(30,30,30,.72)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Desk and the Engine Room",
+    "overview": "The page has two floors. The light view is the underwriter's desk: white paper, Lora headlines, real screens of the prototype set into calm beige frames, and a short paragraph beside each one saying what the AI prepares and what the underwriter decides. The dark view is the engine room underneath: the same story told on ink #1C1B19, with architecture drawings, curved strands between systems, and plain statements about what is read, what is stored, and what never leaves. Precise, calm and grounded; nothing glows, nothing gradients, nothing is decorated for its own sake.",
+    "keyCharacteristics": [
+      "Two floors, one story: light desk view and dark engine-room view, switched by a sticky bar.",
+      "Real artefacts carry the argument: prototype screenshots, loops and architecture drawings, all clickable to enlarge.",
+      "Serif headlines (Lora 500) over a humanist sans body (Work Sans), mono only for figures and dates.",
+      "Restrained colour: ink and paper, one interaction blue, copper reserved for the AI's own words.",
+      "Flat surfaces, tonal layering and 1px rings; no drop shadows on the page itself.",
+      "Fluid type and spacing from a 1440 px source; grids collapse at 1024, 900 and 600 px."
+    ],
+    "rules": [
+      {
+        "name": "The Copper Belongs to the Machine Rule",
+        "body": "Margin Copper appears only on content the AI produced. Never on buttons, headings, links, decoration or TMC branding. If copper marks something a person wrote, it is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Not Beige Rule",
+        "body": "The page background is white (desk) or ink (engine room). Desk Beige frames visuals; it never becomes the body background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Page text uses exactly three families: Lora, Work Sans, JetBrains Mono. Source Sans 3 and Newsreader stay inside product visuals; Bricolage stays in the wordmark. Any page-level UI in a fourth family is a leak to fix.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is For Numbers Rule",
+        "body": "JetBrains Mono marks figures and dates. It is not shorthand for \"technical\"; the engine room is written in Work Sans like the desk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Desk Rule",
+        "body": "No soft drop shadows on cards, figures or buttons. If something needs to sit higher, give it a different tone or a 1px ring.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the line \"the AI prepares, the underwriter decides\" visible in every section: a copper element for what the AI made, a plain-ink sentence for what the person decides.",
+      "Do use 20px radius on every visual container, and 24 / 16 / 12px for panel, box and card inside drawings.",
+      "Do draw connector strands as curves. Right-angle connectors are prohibited.",
+      "Do hold body text at 4.5:1 or better in both views: Muted Text (#1E1E1E at 72%) on white, Engine Muted (#F2F0EB at 66%) on ink. Never lighter.",
+      "Do pair every state colour (rust, green, ochre) with a word or icon.",
+      "Do edit src/page.canvas.html and rebuild; never hand-edit index.html.",
+      "Do use real-shaped figures and names (96 hours, SRCC sublimit, Nordhang Property Cat XL Layer 2), all fictional except Swiss Re."
+    ],
+    "donts": [
+      "Don't look like a generic AI SaaS landing page: no gradients, glowing orbs, sparkle icons or \"revolutionize underwriting\" hype. The orb in the drawings is a status mark, not a hero.",
+      "Don't look like a consulting slide deck: no Big-4 frameworks, 2x2 matrices or boxy corporate PowerPoint layouts.",
+      "Don't look like a corporate insurance website: no stock photos of handshakes and skylines, no navy and gold, no legal tone.",
+      "Don't use Margin Copper for anything a person wrote, or for TMC branding, buttons or decoration.",
+      "Don't add drop shadows to cards, figures or buttons; use tone or a 1px ring.",
+      "Don't introduce a fourth page font, or use JetBrains Mono for anything that is not a number or a date.",
+      "Don't put uppercase tracked kickers above every section heading; labels belong in meta rows and drawings.",
+      "Don't use em dashes or emojis in any copy."
+    ]
+  }
+}

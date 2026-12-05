@@ -41,6 +41,15 @@ Never write a password into the code or into a commit.
 - Copy: direct, short sentences, no agency speak, no superlatives, no em dashes, no emojis.
 - The AI never decides in this product: it prepares, the underwriter decides. Keep that line in every text.
 
+## Design context
+
+Read these before any design or copy work. They hold more detail than the rules above; if they disagree, ask the owner.
+
+- `PRODUCT.md`: who the page is for and why. Primary reader is Swiss Re itself (the underwriting team and whoever signs off); the goal is trust, not a hard conversion. Personality: precise, calm, grounded. Not like a generic AI SaaS landing page, a consulting slide deck or a corporate insurance site. Target WCAG 2.2 AA.
+- `DESIGN.md`: the visual system, north star "The Desk and the Engine Room" (light view is the underwriter's desk, dark view the engine room under it). Tokens in the frontmatter, rules in the body, for example: copper only on what the AI wrote, page text in three families (Lora, Work Sans, JetBrains Mono), no drop shadows.
+- `.impeccable/design.json` and `.impeccable/live/config.json`: generated for the impeccable skill (design panel and live mode). Regenerate the first with `/impeccable document` when DESIGN.md changes.
+- Live mode injects into `index.html`. An accepted variant must be carried over into `src/page.canvas.html` and rebuilt, or the next build drops it.
+
 ## Prototype
 
 The clickable prototype the page links to lives as a Claude artifact:
