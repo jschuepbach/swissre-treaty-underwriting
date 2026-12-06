@@ -228,7 +228,10 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:900px){h1 br,h2 br,h3 br{display:none}}
 @media (max-width:600px){
   /* goal statement: each line still fits on one line, no first-line indent */
-  .goal{font-size:clamp(26px,7.6vw,40px)!important;line-height:1.08!important}
+  .goal{font-size:clamp(26px,8.5vw,40px)!important;line-height:1.08!important}
+  /* titles a step smaller, so the goal statement reads larger than the section titles */
+  .view h2{font-size:28px!important}
+  .view h3{font-size:24px!important}
   p.goal .goal-ln:first-child .goal-ln-i{text-indent:0}
   /* hero: the laptop becomes a close crop of the screen, large enough to read */
   .dev-wrap{margin:0!important}
