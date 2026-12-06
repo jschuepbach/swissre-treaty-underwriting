@@ -134,6 +134,7 @@ The page is generated: `src/page.canvas.html` (fixed 1440 px, inline styles from
 - Restrained colour: ink and paper, one interaction blue, copper reserved for the AI's own words.
 - Flat surfaces, tonal layering and 1px rings; no drop shadows on the page itself.
 - Fluid type and spacing from a 1440 px source; grids collapse at 1024, 900 and 600 px.
+- Motion follows the story, one movement per kind of content: headlines get a soft focus pull, copy and cards rise in short staggers, prototype screens slide into their frame from the corner where they are cropped, architecture drawings open left to right, colour columns grow. Two signature moments: the goal statement rising line by line out of its masks, and the view switch, where the pressed pill grows into the next page's background. Nothing is hidden without the script, everything stands still under reduced motion, and content entering from above appears without motion.
 
 ## 2. Colors
 
@@ -214,7 +215,10 @@ Quiet and pill-shaped; they sit at the end of the story, not in the middle of it
 - **Focus:** 2px Signal Blue outline, 2px offset.
 
 ### View Switch (signature component)
-A segmented pill in the sticky bar: "as the underwriter" / "as the architect". Ink track (#1C1B19) with an inset 1px ring, a Thumb Stone (#EDEBE6) thumb that slides to the active option, Source Sans 3 15px labels (600 when active). Padding 4px track, 8px 16px per option. The bar is 64px tall with 80px side padding at 1440 px. `#architect` in the URL opens the engine room on load. Thumb and background transitions switch off under reduced motion.
+A segmented pill in the sticky bar: "as the underwriter" / "as the architect". Ink track (#1C1B19) with an inset 1px ring, a Thumb Stone (#EDEBE6) thumb that slides to the active option, Source Sans 3 15px labels (600 when active). Padding 4px track, 8px 16px per option. The bar is 64px tall with 80px side padding at 1440 px. `#architect` in the URL opens the engine room on load. Switching grows the pressed pill (clip-path, 760ms, cubic-bezier(.76,0,.24,1)) into a full cover in the next page's colour, ink one way, white the other; the view swaps underneath, the cover fades in 360ms and the new view rises in. The bar stays above the cover and changes colour with it. Under reduced motion the switch is instant.
+
+### Section Nav
+Fixed at the left edge from 1024px: one 1px tick per section, the active one twice as long with its number (JetBrains Mono 11px) and label (Work Sans 13px, 500). Hovered and focused items show their label too. "00 Intro" returns to the top. Full labels from 1536px; between 1024 and 1535px only ticks, labels appear on hover on a small chip so they never sit on the text. Each view has its own list.
 
 ### Visual Containers
 - **Corner Style:** 20px for every container that holds a screenshot, loop or visual.
