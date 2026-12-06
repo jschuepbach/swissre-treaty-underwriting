@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An AI layer for treaty underwriting · The Monday Club</title>
-<meta name="description" content="Case study: an AI layer that reads along in mail, Teams and wording, and gives treaty underwriters the deal at a glance. Read it as the underwriter, or as the architect.">
+<meta name="description" content="Case study: an AI layer that reads along in mail, Teams and wording, and gives treaty underwriters the deal at a glance. Read it as an underwriter, or as an architect.">
 <meta property="og:title" content="An AI layer for treaty underwriting">
-<meta property="og:description" content="Read the case as the underwriter, or as the architect.">
+<meta property="og:description" content="Read the case as an underwriter, or as an architect.">
 <meta property="og:image" content="assets/6e0e56f584dac9876ff9d07e78a89295.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,20 +18,20 @@ html{scroll-behavior:auto}
 body{margin:0;background:#FFFFFF;color:#1A1A1A;transition:background-color .45s cubic-bezier(.45,0,.2,1);-webkit-font-smoothing:antialiased}
 html[data-mode="architect"] body{background:#1C1B19}
 .bar{position:sticky;top:0;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,5.5vw,80px);
-  background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(0,0,0,.08);
+  background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:0;
   transition:background-color .45s cubic-bezier(.45,0,.2,1),border-color .45s,color .45s;font-family:'Work Sans',system-ui,sans-serif}
-html[data-mode="architect"] .bar{background:rgba(28,27,25,.82);border-color:rgba(255,255,255,.10);color:#F2F0EB}
+html[data-mode="architect"] .bar{background:rgba(28,27,25,.82);color:#F2F0EB}
 .brand{font-family:'Bricolage Grotesque','Work Sans',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:inherit;text-decoration:none;white-space:nowrap}
 .switch{display:flex;align-items:center;gap:12px;font-family:'Source Sans 3',system-ui,sans-serif;font-size:15px}
 .switch .lead{color:rgba(30,30,30,.72);white-space:nowrap}
 html[data-mode="architect"] .switch .lead{color:rgba(242,240,235,.66)}
-.seg{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#F4F3EF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:background-color .45s}
-html[data-mode="architect"] .seg{background:#1C1B19;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
-.seg button{position:relative;z-index:1;border:0;background:transparent;font:inherit;padding:8px 16px;border-radius:999px;cursor:pointer;color:rgba(30,30,30,.72);white-space:nowrap;transition:color .35s}
+.seg{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:transparent}
+html[data-mode="architect"] .seg{background:transparent}
+.seg button{position:relative;z-index:1;border:0;background:transparent;font:inherit;padding:8px 16px;border-radius:10px;cursor:pointer;color:rgba(30,30,30,.72);white-space:nowrap;transition:color .35s}
 html[data-mode="architect"] .seg button{color:rgba(242,240,235,.66)}
 .seg button[aria-pressed="true"]{color:#FFFFFF;font-weight:600}
 html[data-mode="architect"] .seg button[aria-pressed="true"]{color:#1C1B19}
-.seg .thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:0;right:0;background:#1A1A1A;clip-path:inset(0 var(--thumb-r,100%) 0 var(--thumb-l,0px) round 999px);transition:clip-path .5s cubic-bezier(.22,1,.36,1),background-color .45s}
+.seg .thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:0;right:0;background:#1A1A1A;clip-path:inset(0 var(--thumb-r,100%) 0 var(--thumb-l,0px) round 10px);transition:clip-path .5s cubic-bezier(.22,1,.36,1),background-color .45s}
 html[data-mode="architect"] .seg .thumb{background:#EDEBE6}
 .seg button:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}
 .stage{display:flex;justify-content:center;overflow-x:hidden}
@@ -39,11 +39,11 @@ html[data-mode="architect"] .seg .thumb{background:#EDEBE6}
 .view.is-entering{animation:viewIn .6s cubic-bezier(.22,1,.36,1) both}
 .view[hidden]{display:none}
 @keyframes viewIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.proto-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(0,0,0,.16);color:#1A1A1A;text-decoration:none;font-size:16px;font-weight:500;transition:background-color .2s}
+.proto-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:14px;border:1px solid rgba(0,0,0,.16);color:#1A1A1A;text-decoration:none;font-size:16px;font-weight:500;transition:background-color .2s}
 .proto-link:hover{background:#F4F3EF}
-.ghost{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:9999px;border:1px solid rgba(255,255,255,.22);color:#F2F0EB;font-size:16px;font-weight:500;text-decoration:none}
+.ghost{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:14px;border:1px solid rgba(255,255,255,.22);color:#F2F0EB;font-size:16px;font-weight:500;text-decoration:none}
 .ghost:hover{background:rgba(255,255,255,.06)}
-.ghost-light{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:9999px;border:1px solid rgba(0,0,0,.16);color:#1A1A1A;font-size:16px;font-weight:500;text-decoration:none;transition:background-color .2s}
+.ghost-light{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:14px;border:1px solid rgba(0,0,0,.16);color:#1A1A1A;font-size:16px;font-weight:500;text-decoration:none;transition:background-color .2s}
 .ghost-light:hover{background:#F4F3EF}
 @media (max-width:720px){.switch .lead{display:none}.seg button{padding:7px 12px;font-size:14px}.brand{font-size:19px}}
 @media (max-width:420px){.brand{display:none}.bar{justify-content:center}}
@@ -160,6 +160,45 @@ html.vt-run body,html.vt-run .bar,html.vt-run .seg,html.vt-run .seg button{trans
   .ly-verb{font-size:26px}
 }
 
+/* Closing buttons: the label rolls to a second line on hover, the icon moves with it. */
+.cta{gap:12px;overflow:hidden}
+.cta-roll{display:grid;height:1.3em;line-height:1.3em;overflow:hidden}
+.cta-roll>span{grid-area:1/1;white-space:nowrap;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cta-roll>span+span{transform:translateY(110%)}
+.cta:hover .cta-roll>span:first-child,.cta:focus-visible .cta-roll>span:first-child{transform:translateY(-110%)}
+.cta:hover .cta-roll>span+span,.cta:focus-visible .cta-roll>span+span{transform:none}
+.cta-ico{position:relative;display:inline-flex;flex:none;overflow:hidden}
+.cta-arrow{width:16px;height:16px}
+.cta-arrow svg{position:absolute;inset:0;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cta-arrow svg+svg{transform:translate(-110%,110%)}
+.cta:hover .cta-arrow svg:first-child,.cta:focus-visible .cta-arrow svg:first-child{transform:translate(110%,-110%)}
+.cta:hover .cta-arrow svg+svg,.cta:focus-visible .cta-arrow svg+svg{transform:none}
+.cta-bubble{width:18px;height:18px}
+.cta-bubble circle{opacity:0}
+.cta:hover .cta-bubble circle,.cta:focus-visible .cta-bubble circle{animation:typing 1.2s ease-in-out infinite}
+.cta-bubble .d2{animation-delay:.15s!important}.cta-bubble .d3{animation-delay:.3s!important}
+@keyframes typing{0%,100%{opacity:.15}40%{opacity:1}}
+.cta:focus-visible{outline:2px solid #2C5A8C;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.cta-roll>span,.cta-arrow svg{transition:none}.cta:hover .cta-bubble circle,.cta:focus-visible .cta-bubble circle{animation:none;opacity:1}}
+
+.dz-box{transition:box-shadow .2s}
+.dz-on{box-shadow:0 0 0 1.5px rgba(242,240,235,.55) !important}
+
+/* Floating panel: the view switch stays at the bottom centre, always in reach.
+   The prototype and the conversation sit top right in the bar. */
+.fab{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom, 0px));z-index:45;transform:translateX(-50%);display:flex;align-items:center;padding:5px 5px 5px 16px;border-radius:19px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:background-color .45s,box-shadow .45s}
+html[data-mode="architect"] .fab{background:rgba(28,27,25,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.fab .seg{padding:0}
+.bar-actions{display:flex;align-items:center;gap:6px}
+.bar-btn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.bar-primary{background:#1A1A1A;color:#FFFFFF}
+.bar-secondary{color:#1A1A1A}
+.bar-secondary:hover{background:rgba(0,0,0,.05)}
+html[data-mode="architect"] .bar-primary{background:#F2F0EB;color:#1C1B19}
+html[data-mode="architect"] .bar-secondary{color:#F2F0EB}
+html[data-mode="architect"] .bar-secondary:hover{background:rgba(255,255,255,.08)}
+@media (max-width:720px){.fab{padding:5px}.bar-secondary{display:none}}
+
 /* Goal statement: each line rises out of its own mask, as in the monday club interstitial.
    998ms, cubic-bezier(.17,.84,.44,1), 80ms between lines, once per page view.
    Hidden only after the script arms it, so without JS or with reduced motion the text simply stands. */
@@ -255,12 +294,14 @@ html.rv #uw-intro h1:not(.is-in) > span{color:inherit}
 <body>
 <header class="bar">
 <a class="brand" href="#top" aria-label="The Monday Club">monday club</a>
-<div class="switch"><span class="lead">Read this case</span>
-<div class="seg" role="group" aria-label="Read this case"><span class="thumb" aria-hidden="true"></span>
-<button type="button" data-mode="underwriter" aria-pressed="true">as the underwriter</button>
-<button type="button" data-mode="architect" aria-pressed="false">as the architect</button></div></div>
+<div class="bar-actions"><a class="bar-btn bar-primary cta" href="https://claude.ai/artifact/7ZwyghB9kybDDrBK8PmXXt" target="_blank" rel="noopener" aria-label="Open the prototype (opens in a new tab)"><span class="cta-roll"><span>Open the prototype</span><span aria-hidden="true">Walk through a renewal</span></span><span class="cta-ico cta-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><a class="bar-btn bar-secondary cta" href="mailto:smile@themondayclub.studio?subject=Treaty%20layer%3A%20feedback"><span class="cta-roll"><span>Continue the conversation</span><span aria-hidden="true">Write to the studio</span></span><span class="cta-ico cta-bubble" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4.5A2 2 0 0 1 5 2.5h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8.2L5 15v-2.5A2 2 0 0 1 3 10.5z"/><circle class="d1" cx="6.6" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle class="d2" cx="9" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle class="d3" cx="11.4" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg></span></a></div>
 </header>
 <nav class="secnav" aria-label="Sections of this case"><ol data-for="underwriter"><li><a href="#uw-intro" data-target="uw-intro"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">00</span><span class="secnav-label">Intro</span></span></a></li><li><a href="#uw-problem" data-target="uw-problem"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">01</span><span class="secnav-label">Problem</span></span></a></li><li><a href="#uw-goal" data-target="uw-goal"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">02</span><span class="secnav-label">Goal</span></span></a></li><li><a href="#uw-layer" data-target="uw-layer"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">03</span><span class="secnav-label">AI layer</span></span></a></li><li><a href="#uw-views" data-target="uw-views"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">04</span><span class="secnav-label">Six views</span></span></a></li><li><a href="#uw-system" data-target="uw-system"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">05</span><span class="secnav-label">Design system</span></span></a></li><li><a href="#uw-next" data-target="uw-next"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">06</span><span class="secnav-label">Conversation</span></span></a></li></ol><ol data-for="architect"><li><a href="#ar-intro" data-target="ar-intro"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">00</span><span class="secnav-label">Intro</span></span></a></li><li><a href="#ar-migrate" data-target="ar-migrate"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">01</span><span class="secnav-label">No migration</span></span></a></li><li><a href="#ar-keeps" data-target="ar-keeps"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">02</span><span class="secnav-label">What it keeps</span></span></a></li><li><a href="#ar-sources" data-target="ar-sources"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">03</span><span class="secnav-label">Sources</span></span></a></li><li><a href="#ar-decisions" data-target="ar-decisions"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">04</span><span class="secnav-label">Decisions</span></span></a></li><li><a href="#ar-next" data-target="ar-next"><span class="secnav-tick"></span><span class="secnav-text"><span class="secnav-num">05</span><span class="secnav-label">Conversation</span></span></a></li></ol></nav>
+<div class="fab" role="region" aria-label="Choose how to read this case"><div class="switch"><span class="lead">Read this case</span>
+<div class="seg" role="group" aria-label="Read this case"><span class="thumb" aria-hidden="true"></span>
+<button type="button" data-mode="underwriter" aria-pressed="true">as an underwriter</button>
+<button type="button" data-mode="architect" aria-pressed="false">as an architect</button></div></div></div>
+
 
 <div class="stage" id="top"><div class="canvas">
 <div class="view" id="view-underwriter">
@@ -323,7 +364,7 @@ html.rv #uw-intro h1:not(.is-in) > span{color:inherit}
 </section>
 <section id="uw-next" data-sec style="padding: 120px 0; border-top: 1px solid rgba(0,0,0,.08); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.02em; max-width: 880px">Made to start conversations.</h2><p style="margin: 0; font-size: 18px; color: rgba(30,30,30,.72); max-width: 620px; line-height: 1.55">This concept is meant to be passed around. Show it to underwriters, IT and anyone who works on renewals, and collect what helps, what is missing and what would not fit. We would like to hear all of it.</p></div>
-<span style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://claude.ai/artifact/7ZwyghB9kybDDrBK8PmXXt" target="_blank" rel="noopener" style="text-decoration: none; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 9999px; background: #1A1A1A; color: #FFFFFF; font-size: 16px; font-weight: 500">Open the prototype</a><a class="ghost-light" href="mailto:smile@themondayclub.studio?subject=Treaty%20layer%3A%20feedback">Continue the conversation</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 12px"><a class="cta" aria-label="Open the prototype (opens in a new tab)" href="https://claude.ai/artifact/7ZwyghB9kybDDrBK8PmXXt" target="_blank" rel="noopener" style="text-decoration: none; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 14px; background: #1A1A1A; color: #FFFFFF; font-size: 16px; font-weight: 500"><span class="cta-roll"><span>Open the prototype</span><span aria-hidden="true">Walk through a renewal</span></span><span class="cta-ico cta-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><a class="ghost-light cta" href="mailto:smile@themondayclub.studio?subject=Treaty%20layer%3A%20feedback"><span class="cta-roll"><span>Continue the conversation</span><span aria-hidden="true">Write to the studio</span></span><span class="cta-ico cta-bubble" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4.5A2 2 0 0 1 5 2.5h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8.2L5 15v-2.5A2 2 0 0 1 3 10.5z"/><circle class="d1" cx="6.6" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle class="d2" cx="9" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle class="d3" cx="11.4" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg></span></a></span>
 </section>
 <p style="margin: 0; padding: 0 0 64px; font-size: 13px; color: rgba(30,30,30,.72)">Nordhang, Calder &amp; Rhee, all people and all figures in the screens are fictional. Screens are shown in English. The team works in German.</p>
 </main>
@@ -353,7 +394,7 @@ html.rv #uw-intro h1:not(.is-in) > span{color:inherit}
 </section>
 </main>
 </div>
-<div style="width: 1440px; color: #F2F0EB; font-family: 'Work Sans', system-ui, sans-serif"><main style="padding: 0 160px"><section id="ar-next" data-sec style="padding: 120px 0; border-top: 1px solid rgba(255,255,255,.10); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end"><div style="display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.02em; max-width: 880px">Made to start conversations.</h2><p style="margin: 0; font-size: 18px; color: rgba(242,240,235,.66); max-width: 620px; line-height: 1.55">This concept is meant to be passed around. Show it to underwriters, IT and anyone who works on renewals, and collect what helps, what is missing and what would not fit. We would like to hear all of it.</p></div><span style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://claude.ai/artifact/7ZwyghB9kybDDrBK8PmXXt" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 9999px; background: #F2F0EB; color: #1C1B19; font-size: 16px; font-weight: 500; text-decoration: none">Open the prototype</a><a class="ghost" href="mailto:smile@themondayclub.studio?subject=Treaty%20layer%3A%20feedback">Continue the conversation</a></span></section><p style="margin: 0; padding: 0 0 64px; font-size: 13px; color: rgba(242,240,235,.55)">Nordhang, Calder &amp; Rhee, all people and all figures are fictional. The architecture is simplified from the version handed over to the client.</p></main></div>
+<div style="width: 1440px; color: #F2F0EB; font-family: 'Work Sans', system-ui, sans-serif"><main style="padding: 0 160px"><section id="ar-next" data-sec style="padding: 120px 0; border-top: 1px solid rgba(255,255,255,.10); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end"><div style="display: flex; flex-direction: column; gap: 16px"><h2 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.02em; max-width: 880px">Made to start conversations.</h2><p style="margin: 0; font-size: 18px; color: rgba(242,240,235,.66); max-width: 620px; line-height: 1.55">This concept is meant to be passed around. Show it to underwriters, IT and anyone who works on renewals, and collect what helps, what is missing and what would not fit. We would like to hear all of it.</p></div><span style="display: flex; flex-wrap: wrap; gap: 12px"><a class="cta" aria-label="Open the prototype (opens in a new tab)" href="https://claude.ai/artifact/7ZwyghB9kybDDrBK8PmXXt" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 14px; background: #F2F0EB; color: #1C1B19; font-size: 16px; font-weight: 500; text-decoration: none"><span class="cta-roll"><span>Open the prototype</span><span aria-hidden="true">Walk through a renewal</span></span><span class="cta-ico cta-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><a class="ghost cta" href="mailto:smile@themondayclub.studio?subject=Treaty%20layer%3A%20feedback"><span class="cta-roll"><span>Continue the conversation</span><span aria-hidden="true">Write to the studio</span></span><span class="cta-ico cta-bubble" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4.5A2 2 0 0 1 5 2.5h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8.2L5 15v-2.5A2 2 0 0 1 3 10.5z"/><circle class="d1" cx="6.6" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle class="d2" cx="9" cy="7.5" r=".9" fill="currentColor" stroke="none"/><circle class="d3" cx="11.4" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg></span></a></span></section><p style="margin: 0; padding: 0 0 64px; font-size: 13px; color: rgba(242,240,235,.55)">Nordhang, Calder &amp; Rhee, all people and all figures are fictional. The architecture is simplified from the version handed over to the client.</p></main></div>
 </div>
 </div></div>
 <script>
@@ -520,7 +561,7 @@ renderVals() { return {}; }
     var r=btn.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight;
     var ov=document.createElement('div'); ov.className='vt';
     ov.style.background = m==='architect' ? '#1C1B19' : '#FFFFFF';
-    ov.style.clipPath='inset('+r.top+'px '+(W-r.right)+'px '+(H-r.bottom)+'px '+r.left+'px round 999px)';
+    ov.style.clipPath='inset('+r.top+'px '+(W-r.right)+'px '+(H-r.bottom)+'px '+r.left+'px round 10px)';
     document.body.appendChild(ov);
     chrome(m,true);
     void ov.offsetWidth;
@@ -704,6 +745,97 @@ renderVals() { return {}; }
   });
   window.addEventListener('beforeprint', function(){ [].forEach.call(document.querySelectorAll('[data-rv]'), function(el){ el.classList.add('is-in','rv-now'); }); });
   root.classList.add('rv-ready');
+})();
+</script>
+<script>
+/* Architecture drawings: cards can be dragged and the strands follow them.
+   A card is a box with a fill, ring or border. A panel is a box that holds other boxes:
+   dragging it carries everything inside it. Each strand end is attached to the card it
+   touches and leaves that card at a right angle to the edge it sits on. */
+(function(){
+  var view=document.getElementById('view-architect'); if(!view || !window.PointerEvent) return;
+  function px(v){ return parseFloat(v)||0; }
+  function nums(d){ var n=(d.match(/-?\d*\.?\d+/g)||[]).map(Number), o=[]; for(var i=0;i+1<n.length;i+=2) o.push([n[i],n[i+1]]); return o; }
+  function inside(a,b){ return a!==b && a.x>=b.x-1 && a.y>=b.y-1 && a.x+a.w<=b.x+b.w+1 && a.y+a.h<=b.y+b.h+1; }
+  function setup(fig){
+    if(fig.__drag) return fig.__drag;
+    var stage=fig.querySelector(':scope > div > div'); if(!stage) return null;
+    var items=[].slice.call(stage.children).map(function(el){
+      var cs=getComputedStyle(el);
+      var box=el.tagName==='DIV' && (cs.backgroundColor!=='rgba(0, 0, 0, 0)' || cs.backgroundImage!=='none' || cs.boxShadow!=='none' || px(cs.borderTopWidth)>0);
+      return { el:el, svg:el.tagName==='svg', box:box, x:px(cs.left), y:px(cs.top), w:px(cs.width), h:px(cs.height), dx:0, dy:0, members:[] };
+    });
+    var boxes=items.filter(function(i){ return i.box; });
+    // panels carry what lies inside them
+    boxes.forEach(function(p){ items.forEach(function(i){ if(inside(i,p)) p.members.push(i); }); });
+    function edgeOf(b,p){ var d=[[Math.abs(p[0]-b.x),[-1,0]],[Math.abs(p[0]-b.x-b.w),[1,0]],[Math.abs(p[1]-b.y),[0,-1]],[Math.abs(p[1]-b.y-b.h),[0,1]]]; d.sort(function(a,c){ return a[0]-c[0]; }); return d[0][1]; }
+    function near(p){ var best=null, bd=10, ba=Infinity; boxes.forEach(function(b){ var cx=Math.max(b.x,Math.min(p[0],b.x+b.w)), cy=Math.max(b.y,Math.min(p[1],b.y+b.h)); var d=Math.hypot(p[0]-cx,p[1]-cy), a=b.w*b.h; if(d<bd-1 || (Math.abs(d-bd)<=1 && a<ba)){ bd=d; ba=a; best=b; } }); return best; }   // nearest card; on a tie the smaller one
+    var links=[];
+    items.filter(function(i){ return i.svg; }).forEach(function(it){
+      var svg=it.el, vb=svg.viewBox.baseVal, s=it.w/(vb.width||1);
+      var paths=[].slice.call(svg.querySelectorAll('path')).map(function(p){ return { el:p, p:nums(p.getAttribute('d')) }; }).filter(function(o){ return o.p.length>1; });
+      if(!paths.length) return;
+      var f=paths[0].p, A=[it.x+(f[0][0]-vb.x)*s, it.y+(f[0][1]-vb.y)*s], B=[it.x+(f[f.length-1][0]-vb.x)*s, it.y+(f[f.length-1][1]-vb.y)*s];
+      paths.forEach(function(o){ var q=o.p[0], P=[it.x+(q[0]-vb.x)*s, it.y+(q[1]-vb.y)*s]; o.rev=Math.hypot(P[0]-B[0],P[1]-B[1]) < Math.hypot(P[0]-A[0],P[1]-A[1]); });
+      var ba=near(A), bb=near(B);
+      if(!ba && !bb) return;            // free strand: it simply moves with its panel
+      it.link=true;
+      var dir=Math.abs(B[0]-A[0])>=Math.abs(B[1]-A[1]) ? [Math.sign(B[0]-A[0])||1,0] : [0,Math.sign(B[1]-A[1])||1];
+      links.push({ it:it, paths:paths,
+        a:{ box:ba, ox:A[0]-(ba?ba.x:0), oy:A[1]-(ba?ba.y:0), n: ba?edgeOf(ba,A):dir },
+        b:{ box:bb, ox:B[0]-(bb?bb.x:0), oy:B[1]-(bb?bb.y:0), n: bb?edgeOf(bb,B):[-dir[0],-dir[1]] } });
+    });
+    function end(e){ var b=e.box; return b ? [b.x+b.dx+e.ox, b.y+b.dy+e.oy] : [e.ox, e.oy]; }
+    function draw(l){
+      var A=end(l.a), B=end(l.b), dist=Math.hypot(B[0]-A[0],B[1]-A[1]), k=Math.max(16,Math.min(140,dist*0.45));
+      var C1=[A[0]+l.a.n[0]*k, A[1]+l.a.n[1]*k], C2=[B[0]+l.b.n[0]*k, B[1]+l.b.n[1]*k];
+      var horiz=Math.abs(B[0]-A[0])>=Math.abs(B[1]-A[1]), N=28, P=[];
+      for(var i=0;i<=N;i++){ var t=i/N, u=1-t, w=1.2*Math.sin(Math.PI*t)*Math.sin(3*Math.PI*t);
+        var x=u*u*u*A[0]+3*u*u*t*C1[0]+3*u*t*t*C2[0]+t*t*t*B[0], y=u*u*u*A[1]+3*u*u*t*C1[1]+3*u*t*t*C2[1]+t*t*t*B[1];
+        if(horiz) y+=w; else x+=w; P.push([x,y]); }
+      var xs=P.map(function(q){ return q[0]; }), ys=P.map(function(q){ return q[1]; });
+      var x0=Math.min.apply(null,xs)-8, y0=Math.min.apply(null,ys)-8, W=Math.max.apply(null,xs)-x0+8, H=Math.max.apply(null,ys)-y0+8;
+      var svg=l.it.el;
+      svg.setAttribute('viewBox', x0.toFixed(1)+' '+y0.toFixed(1)+' '+W.toFixed(1)+' '+H.toFixed(1));
+      svg.setAttribute('width', W.toFixed(1)); svg.setAttribute('height', H.toFixed(1));
+      svg.style.left=x0+'px'; svg.style.top=y0+'px'; svg.style.width=W+'px'; svg.style.height=H+'px'; svg.style.transform='';
+      var fw='M '+P.map(function(q){ return q[0].toFixed(1)+' '+q[1].toFixed(1); }).join(' L '), bw='M '+P.slice().reverse().map(function(q){ return q[0].toFixed(1)+' '+q[1].toFixed(1); }).join(' L ');
+      l.paths.forEach(function(o){ o.el.setAttribute('d', o.rev ? bw : fw); });
+    }
+    boxes.forEach(function(b){ b.el.style.cursor='grab'; b.el.style.touchAction='none'; });
+    items.forEach(function(i){ if(!i.box && !i.link) i.el.style.pointerEvents='none'; });   // labels and free strands let the drag reach the panel below
+    stage.style.userSelect='none';
+    return fig.__drag={ stage:stage, items:items, boxes:boxes, links:links, draw:draw, W:px(getComputedStyle(stage).width), H:px(getComputedStyle(stage).height) };
+  }
+  function figOf(t){ return t.closest ? t.closest('.fig-fit > figure') : null; }
+  view.addEventListener('pointerover', function(e){ var f=figOf(e.target); if(f && f.offsetParent) setup(f); });
+  var drag=null, zTop=5;
+  view.addEventListener('pointerdown', function(e){
+    if(e.button!==0) return; var f=figOf(e.target); if(!f) return; var g=setup(f); if(!g) return;
+    var hit=null; g.boxes.forEach(function(b){ if(b.el.contains(e.target)) hit=b; }); if(!hit) return;
+    var group=[hit].concat(hit.members);
+    drag={ g:g, b:hit, group:group, base:group.map(function(i){ return [i.dx,i.dy]; }), sx:e.clientX, sy:e.clientY,
+      scale:g.stage.getBoundingClientRect().width/(g.W||1), moved:false, id:e.pointerId };
+  });
+  view.addEventListener('pointermove', function(e){
+    if(!drag || e.pointerId!==drag.id) return;
+    var mx=(e.clientX-drag.sx)/drag.scale, my=(e.clientY-drag.sy)/drag.scale;
+    if(!drag.moved){ if(Math.hypot(mx,my)<3) return; drag.moved=true; try{ drag.b.el.setPointerCapture(e.pointerId); }catch(_){}
+      drag.group.forEach(function(i){ i.el.style.zIndex=String(++zTop); }); drag.b.el.classList.add('dz-on'); drag.b.el.style.cursor='grabbing'; }
+    var b=drag.b, g=drag.g, bx=drag.base[0][0], by=drag.base[0][1];
+    var dx=Math.min(Math.max(bx+mx, -b.x), g.W-b.x-b.w)-bx, dy=Math.min(Math.max(by+my, -b.y), g.H-b.y-b.h)-by;
+    var moved=[];
+    drag.group.forEach(function(i,n){ i.dx=drag.base[n][0]+dx; i.dy=drag.base[n][1]+dy; if(!i.link){ i.el.style.transform='translate('+i.dx+'px,'+i.dy+'px)'; } moved.push(i); });
+    g.links.forEach(function(l){ if(moved.indexOf(l.a.box)>-1 || moved.indexOf(l.b.box)>-1 || moved.indexOf(l.it)>-1) g.draw(l); });
+  });
+  function up(e){
+    if(!drag || (e && e.pointerId!==drag.id)) return; var d=drag; drag=null;
+    if(!d.moved) return;
+    d.b.el.classList.remove('dz-on'); d.b.el.style.cursor='grab';
+    // a real drag must not also open the enlarged view
+    window.addEventListener('click', function stop(ev){ ev.stopPropagation(); ev.preventDefault(); window.removeEventListener('click', stop, true); }, true);
+  }
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
 })();
 </script>
 </body>

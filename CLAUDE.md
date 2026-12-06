@@ -20,7 +20,7 @@ The owner is a designer, not a developer. Explain steps plainly, one at a time, 
 
 ## Two views, one page
 
-A sticky bar switches between "Read this case as the underwriter" (light) and "as the architect" (dark, under the hood).
+A sticky bar switches between "Read this case as an underwriter" (light) and "as an architect" (dark, under the hood).
 `#architect` in the URL opens the architect view. Both views end in the same call to action.
 
 ## Access

@@ -1,6 +1,6 @@
 ---
 name: An AI layer for treaty underwriting
-description: Swiss Re case study by The Monday Club, read as the underwriter or as the architect.
+description: Swiss Re case study by The Monday Club, read as an underwriter or as an architect.
 colors:
   ink: "#1C1B19"
   ink-text: "#1A1A1A"
@@ -69,6 +69,8 @@ rounded:
   box: "16px"
   visual: "20px"
   panel: "24px"
+  control: "14px"
+  control-inner: "10px"
   pill: "999px"
 spacing:
   page-gutter: "80px"
@@ -78,30 +80,30 @@ components:
   button-primary:
     backgroundColor: "{colors.ink-text}"
     textColor: "{colors.page-white}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "0 24px"
     height: "48px"
   button-primary-on-ink:
     backgroundColor: "{colors.engine-text}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "0 24px"
     height: "48px"
   button-secondary:
     backgroundColor: "transparent"
     textColor: "{colors.ink-text}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "0 20px"
     height: "48px"
   view-switch:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.engine-text}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "4px"
   view-switch-thumb:
     backgroundColor: "{colors.thumb-stone}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control-inner}"
     padding: "8px 16px"
   visual-container:
     backgroundColor: "{colors.desk-beige}"
@@ -208,14 +210,14 @@ The page is flat. Depth comes from tonal layering (white page, beige frame, scre
 ## 5. Components
 
 ### Buttons
-Quiet and pill-shaped; they sit at the end of the story, not in the middle of it.
-- **Shape:** full pill (999px), 48px tall, Work Sans 500 16px.
+Quiet, with soft square corners (14px, not a pill); they sit at the end of the story, not in the middle of it.
+- **Shape:** 14px corners, 48px tall, Work Sans 500 16px.
 - **Primary ("Open the prototype" in the close):** Ink Text fill with white text on the desk; Engine Text fill with ink text in the engine room. Padding 0 24px.
 - **Secondary ("Continue the conversation", and "Open the prototype →" mid-page):** transparent with a 1px ring (rgba(0,0,0,.16) on white, rgba(255,255,255,.22) on ink), ink or engine text. Padding 0 20 to 24px.
 - **Focus:** 2px Signal Blue outline, 2px offset.
 
 ### View Switch (signature component)
-A segmented pill in the sticky bar: "as the underwriter" / "as the architect". Ink track (#1C1B19) with an inset 1px ring, a Thumb Stone (#EDEBE6) thumb that slides to the active option, Source Sans 3 15px labels (600 when active). Padding 4px track, 8px 16px per option. The bar is 64px tall with 80px side padding at 1440 px. `#architect` in the URL opens the engine room on load. Switching grows the pressed pill (clip-path, 760ms, cubic-bezier(.76,0,.24,1)) into a full cover in the next page's colour, ink one way, white the other; the view swaps underneath, the cover fades in 360ms and the new view rises in. The bar stays above the cover and changes colour with it. Under reduced motion the switch is instant.
+A segmented control in the sticky bar without its own track: only the 10px thumb marks the active view: "as an underwriter" / "as an architect". Ink track (#1C1B19) with an inset 1px ring, a Thumb Stone (#EDEBE6) thumb that slides to the active option, Source Sans 3 15px labels (600 when active). Padding 4px track, 8px 16px per option. The bar is 64px tall with 80px side padding at 1440 px. `#architect` in the URL opens the engine room on load. Switching grows the pressed pill (clip-path, 760ms, cubic-bezier(.76,0,.24,1)) into a full cover in the next page's colour, ink one way, white the other; the view swaps underneath, the cover fades in 360ms and the new view rises in. The bar stays above the cover and changes colour with it. Under reduced motion the switch is instant.
 
 ### Section Nav
 Fixed at the left edge from 1024px: one 1px tick per section, the active one twice as long with its number (JetBrains Mono 11px) and label (Work Sans 13px, 500). Hovered and focused items show their label too. "00 Intro" returns to the top. Full labels from 1536px; between 1024 and 1535px only ticks, labels appear on hover on a small chip so they never sit on the text. Each view has its own list.
