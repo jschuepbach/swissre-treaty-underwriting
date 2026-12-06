@@ -212,8 +212,8 @@ The page is flat. Depth comes from tonal layering (white page, beige frame, scre
 ### Buttons
 Quiet, with soft square corners (14px, not a pill); they sit at the end of the story, not in the middle of it.
 - **Shape:** 14px corners, 48px tall, Work Sans 500 16px.
-- **Primary ("Open the prototype" in the close):** Ink Text fill with white text on the desk; Engine Text fill with ink text in the engine room. Padding 0 24px.
-- **Secondary ("Continue the conversation", and "Open the prototype →" mid-page):** transparent with a 1px ring (rgba(0,0,0,.16) on white, rgba(255,255,255,.22) on ink), ink or engine text. Padding 0 20 to 24px.
+- **Primary ("Open prototype" in the close):** Ink Text fill with white text on the desk; Engine Text fill with ink text in the engine room. Padding 0 24px.
+- **Secondary ("Continue conversation", and "Open prototype →" mid-page):** transparent with a 1px ring (rgba(0,0,0,.16) on white, rgba(255,255,255,.22) on ink), ink or engine text. Padding 0 20 to 24px.
 - **Focus:** 2px Signal Blue outline, 2px offset.
 
 ### View Switch (signature component)

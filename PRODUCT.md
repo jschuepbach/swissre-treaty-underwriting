@@ -18,7 +18,7 @@ Later the same page may become a public TMC case for other insurers and reinsure
 
 A case study of an AI layer for treaty underwriting. The layer reads along in the tools the team already uses (mail, Teams, notes, wording), shows where a deal stands, and flags deviations from the underwriting intent. It prepares; the underwriter decides.
 
-The page exists to build trust: in the concept, in the accuracy of what is shown, and in TMC as a partner for AI in insurance. There is no hard conversion goal. The close invites the conversation to continue: the concept is meant to be passed around inside Swiss Re to start conversations and collect feedback, nothing beyond that is agreed. Main action "Open the prototype" (a clickable Claude artifact), secondary "Continue the conversation" (studio email). The "Book a fit call" close belongs to a later public version of the page.
+The page exists to build trust: in the concept, in the accuracy of what is shown, and in TMC as a partner for AI in insurance. There is no hard conversion goal. The close invites the conversation to continue: the concept is meant to be passed around inside Swiss Re to start conversations and collect feedback, nothing beyond that is agreed. Main action "Open prototype" (a clickable Claude artifact), secondary "Continue conversation" (studio email). The "Book a fit call" close belongs to a later public version of the page.
 
 Success: someone at Swiss Re reads it end to end, finds nothing to correct, and forwards it internally as a fair account of the work.
 
