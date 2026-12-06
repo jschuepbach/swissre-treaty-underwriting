@@ -246,6 +246,10 @@ h1,h2,h3{text-wrap:balance}
   /* page gutter: 20px on phones instead of 11vw */
   .view main{padding-left:20px!important;padding-right:20px!important}
   #view-underwriter main > article div:has(> figure){padding-left:0!important}
+  /* view 02, question bar still: even padding around a frameless card, no enlarge badge over the send button */
+  #view-underwriter main > article div:has(> figure > img),#view-underwriter main > article div:has(> figure > .zoom-wrap > img){padding:20px 16px!important}
+  #view-underwriter main > article figure:not(:has(video)){padding:0!important}
+  #view-underwriter main > article figure:not(:has(video)) .zoom-wrap::after{display:none}
   /* design system swatches: two per row, shorter chips */
   .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .sw-grid > div > span:first-child{height:40px!important}
@@ -255,13 +259,18 @@ h1,h2,h3{text-wrap:balance}
   /* header: brand left, one action right */
   .brand{display:inline!important}
   .bar{justify-content:space-between!important}
-  /* floating switch: full width, thumb-sized */
-  .fab{left:16px;right:16px;transform:none;justify-content:center;padding:5px}
+  /* prototype button: compact, the tap area stays 44px through an invisible margin */
+  .bar .bar-btn{position:relative;height:34px;padding:0 12px;border-radius:10px;font-size:13px}
+  .bar .bar-btn::before{content:"";position:absolute;inset:-5px -4px}
+  .bar .bar-btn .cta-arrow{width:14px;height:14px}
+  /* view switch: a bar fixed to the bottom edge, edge to edge, above the home indicator */
+  .fab{left:0;right:0;bottom:0;transform:none;justify-content:space-between;padding:8px 20px calc(8px + env(safe-area-inset-bottom, 0px));border-radius:0;box-shadow:inset 0 1px 0 rgba(0,0,0,.08)}
+  html[data-mode="architect"] .fab{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .fab .switch{width:100%;justify-content:space-between;gap:8px}
   .lead-long{display:none}.lead-short{display:inline}
-  .fab .switch{gap:8px}
   .fab .seg button{padding:10px 14px}
-  /* room at the end of the page so the panel never covers the last lines */
-  .view{padding-bottom:84px}
+  /* room at the end of the page so the bar never covers the last lines */
+  .view{padding-bottom:72px}
 }
 @media (pointer:coarse){
   .bar-btn{height:44px}
