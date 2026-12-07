@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T22:25:25.957Z",
+  "generatedAt": "2026-12-07T10:03:08.000Z",
   "title": "Design System: An AI layer for treaty underwriting",
   "extensions": {
     "colorMeta": {
@@ -292,6 +292,10 @@
       "wordmark": {
         "displayName": "Wordmark",
         "purpose": "'monday club' in the bar only."
+      },
+      "goal": {
+        "displayName": "Goal Statement",
+        "purpose": "Lora 400, 104px at 1440 px, line-height 1.02, -0.025em. The interstitial sentence; on phones clamp(26px, 8.5vw, 40px), always larger than the section titles."
       }
     },
     "shadows": [
@@ -308,30 +312,68 @@
       {
         "name": "inset-ring-on-ink",
         "value": "inset 0 0 0 1px rgba(255,255,255,.1)",
-        "purpose": "View switch and panels on ink."
+        "purpose": "Panels on the ink background."
       },
       {
         "name": "bar-material",
-        "value": "saturate(1.4) blur(14px)",
-        "purpose": "backdrop-filter of the sticky bar, over rgba(255,255,255,.86) or rgba(28,27,25,.82)."
+        "value": "blur(8px) saturate(1.6)",
+        "purpose": "backdrop-filter of the sticky top bar, over rgba(255,255,255,.62) or rgba(28,27,25,.55)."
+      },
+      {
+        "name": "switch-glass",
+        "value": "linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.5)); inset 0 0 0 1px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.9)",
+        "purpose": "Floating view switch on the desk; on ink linear-gradient(180deg, rgba(46,44,41,.62), rgba(28,27,25,.5)) with inset 0 0 0 1px rgba(255,255,255,.12). Same blur as the bar."
+      },
+      {
+        "name": "phone-bar-hairline",
+        "value": "inset 0 1px 0 rgba(0,0,0,.08)",
+        "purpose": "Top edge of the view switch when it becomes a bottom bar on phones; rgba(255,255,255,.12) on ink."
+      },
+      {
+        "name": "loop-control",
+        "value": "0 1px 2px rgba(0,0,0,.12)",
+        "purpose": "Pause/play button over a loop; the only small shadow on the page."
       }
     ],
     "motion": [
       {
         "name": "ease-out-quint",
         "value": "cubic-bezier(.22,1,.36,1)",
-        "purpose": "View switch thumb and state changes."
+        "purpose": "Thumb slide (500ms), button label roll and arrow (500ms), accordion rows (500ms), card change (350 to 550ms)."
+      },
+      {
+        "name": "view-cover",
+        "value": "760ms cubic-bezier(.76,0,.24,1)",
+        "purpose": "Pressed pill grows into a full cover in the next view's colour; cover fades in 360ms."
+      },
+      {
+        "name": "goal-reveal",
+        "value": "998ms cubic-bezier(.17,.84,.44,1), 80ms stagger",
+        "purpose": "Goal statement lines rise out of their masks, once per page view."
+      },
+      {
+        "name": "page-colour",
+        "value": "450ms cubic-bezier(.45,0,.2,1)",
+        "purpose": "Body, bar and switch change colour between views."
       },
       {
         "name": "reduced-motion",
         "value": "none",
-        "purpose": "View fade, bar, thumb, pulse and orb animations switch off under prefers-reduced-motion."
+        "purpose": "Everything stands still under prefers-reduced-motion; loops wait on their settled frame until play is pressed."
       }
     ],
     "breakpoints": [
       {
         "name": "source",
         "value": "1440px"
+      },
+      {
+        "name": "secnav-labels",
+        "value": "1535px"
+      },
+      {
+        "name": "architecture-rows",
+        "value": "1100px"
       },
       {
         "name": "lg",
@@ -342,8 +384,16 @@
         "value": "900px"
       },
       {
+        "name": "bar-actions",
+        "value": "720px"
+      },
+      {
         "name": "sm",
         "value": "600px"
+      },
+      {
+        "name": "wordmark",
+        "value": "420px"
       }
     ]
   },
@@ -352,41 +402,65 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main action of the close on the desk view.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">Open the prototype</a>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:#1A1A1A;color:#fff;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none;transition:background .2s ease-out}.ds-btn-primary:hover{background:#1C1B19}.ds-btn-primary:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
+      "description": "Main action of the close on the desk view: Open prototype. Label rolls up on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><span class=\"ds-roll\"><span>Open prototype</span><span aria-hidden=\"true\">Try a renewal</span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11l6-6M6 5h5v5\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px;border-radius:14px;background:#1A1A1A;color:#fff;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none;overflow:hidden}.ds-roll{position:relative;display:block;height:1.3em;line-height:1.3em;overflow:hidden}.ds-roll>span{display:block;white-space:nowrap;transition:transform .5s cubic-bezier(.22,1,.36,1)}.ds-roll>span+span{position:absolute;left:0;top:0;transform:translateY(110%)}.ds-btn-primary:hover .ds-roll>span:first-child,.ds-btn-primary:focus-visible .ds-roll>span:first-child{transform:translateY(-110%)}.ds-btn-primary:hover .ds-roll>span+span,.ds-btn-primary:focus-visible .ds-roll>span+span{transform:none}.ds-btn-primary:focus-visible{outline:2px solid #2C5A8C;outline-offset:3px}@media (prefers-reduced-motion: reduce){.ds-roll>span{transition:none}}"
     },
     {
       "name": "Primary Button on Ink",
       "kind": "button",
       "refersTo": "button-primary-on-ink",
       "description": "Main action of the close in the engine room.",
-      "html": "<div class=\"ds-ink\"><a class=\"ds-btn-primary-ink\" href=\"#\">Open the prototype</a></div>",
-      "css": ".ds-ink{background:#1C1B19;padding:24px}.ds-btn-primary-ink{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:#F2F0EB;color:#1C1B19;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none}.ds-btn-primary-ink:hover{background:#fff}.ds-btn-primary-ink:focus-visible{outline:2px solid #D9843F;outline-offset:2px}"
+      "html": "<div class=\"ds-ink\"><a class=\"ds-btn-primary-ink\" href=\"#\">Open prototype <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11l6-6M6 5h5v5\"/></svg></a></div>",
+      "css": ".ds-ink{background:#1C1B19;padding:24px}.ds-btn-primary-ink{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px;border-radius:14px;background:#F2F0EB;color:#1C1B19;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none}.ds-btn-primary-ink:focus-visible{outline:2px solid #2C5A8C;outline-offset:3px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Opens the clickable prototype.",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Open the prototype →</a>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(0,0,0,.16);background:transparent;color:#1A1A1A;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none;transition:border-color .2s ease-out}.ds-btn-secondary:hover{border-color:rgba(0,0,0,.4)}.ds-btn-secondary:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
+      "description": "Continue conversation: transparent with a 1px ring, beside the primary in the close.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Continue conversation</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:14px;border:1px solid rgba(0,0,0,.16);background:transparent;color:#1A1A1A;font:500 16px 'Work Sans', system-ui, sans-serif;text-decoration:none;transition:background-color .2s}.ds-btn-secondary:hover{background:#F4F3EF}.ds-btn-secondary:focus-visible{outline:2px solid #2C5A8C;outline-offset:3px}"
+    },
+    {
+      "name": "Top Bar Button",
+      "kind": "button",
+      "refersTo": "bar-button",
+      "description": "Open prototype in the sticky top bar. 38px; on phones 34px with 13px text and a 44px tap area.",
+      "html": "<div class=\"ds-bar\"><span class=\"ds-brand\">monday club</span><a class=\"ds-bar-btn\" href=\"#\">Open prototype</a></div>",
+      "css": ".ds-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 24px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6)}.ds-brand{font:800 22px 'Bricolage Grotesque', 'Work Sans', system-ui, sans-serif;letter-spacing:-.02em;color:#1A1A1A}.ds-bar-btn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:12px;background:#1A1A1A;color:#fff;font:500 14px 'Work Sans', system-ui, sans-serif;text-decoration:none;white-space:nowrap}.ds-bar-btn:focus-visible{outline:2px solid #2C5A8C;outline-offset:3px}"
     },
     {
       "name": "View Switch",
       "kind": "nav",
       "refersTo": "view-switch",
-      "description": "Segmented pill in the sticky bar that moves between the desk and the engine room.",
-      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Read this case\"><button class=\"ds-seg-btn is-on\" aria-pressed=\"true\">as the underwriter</button><button class=\"ds-seg-btn\" aria-pressed=\"false\">as the architect</button></div>",
-      "css": ".ds-seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#1C1B19;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.ds-seg-btn{border:0;cursor:pointer;padding:8px 16px;border-radius:999px;background:transparent;color:rgba(242,240,235,.72);font:400 15px 'Source Sans 3', system-ui, sans-serif;transition:background .25s cubic-bezier(.22,1,.36,1),color .25s}.ds-seg-btn.is-on{background:#EDEBE6;color:#1C1B19;font-weight:600}.ds-seg-btn:hover:not(.is-on){color:#F2F0EB}.ds-seg-btn:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
+      "description": "Floating glass control at the bottom centre that moves between the desk and the engine room. On phones a full-width bar fixed to the bottom edge.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-fab\"><span class=\"ds-lead\">Read this case as</span><div class=\"ds-seg\" role=\"group\"><button class=\"ds-seg-btn is-on\" aria-pressed=\"true\">an underwriter</button><button class=\"ds-seg-btn\" aria-pressed=\"false\">an architect</button></div></div></div>",
+      "css": ".ds-stage{padding:32px;background:#F4F3EF}.ds-fab{display:inline-flex;align-items:center;gap:12px;padding:5px 5px 5px 16px;border-radius:19px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.9);font:400 15px 'Source Sans 3', system-ui, sans-serif;color:rgba(30,30,30,.72)}.ds-seg{display:inline-flex;gap:4px}.ds-seg-btn{border:0;cursor:pointer;padding:8px 16px;border-radius:10px;background:transparent;color:rgba(30,30,30,.72);font:inherit;white-space:nowrap;transition:background-color .5s cubic-bezier(.22,1,.36,1),color .35s}.ds-seg-btn.is-on{background:#1A1A1A;color:#fff;font-weight:600}.ds-seg-btn:hover:not(.is-on){color:#1A1A1A}.ds-seg-btn:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
     },
     {
       "name": "Visual Container",
       "kind": "card",
       "refersTo": "visual-container",
-      "description": "Beige frame for a prototype screenshot; the screen bleeds off the bottom-right edge.",
+      "description": "Beige frame for a prototype recording or screenshot; the screen bleeds off the bottom-right edge. 16px corners and 12px inset on phones, recordings cropped to 4:5.",
       "html": "<figure class=\"ds-visual\"><div class=\"ds-visual-screen\"><span class=\"ds-ai\">AI summary</span><span class=\"ds-line\"></span><span class=\"ds-line short\"></span></div></figure>",
       "css": ".ds-visual{margin:0;width:320px;height:180px;overflow:hidden;border-radius:20px;background:#F4F3EF;padding:40px 0 0 40px;box-sizing:border-box}.ds-visual-screen{height:100%;border-radius:8px 0 0 0;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);padding:16px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}.ds-ai{font:600 12px 'Source Sans 3', system-ui, sans-serif;color:#B5652A}.ds-line{height:8px;border-radius:4px;background:#EDEBE6}.ds-line.short{width:60%}"
+    },
+    {
+      "name": "Loop Control",
+      "kind": "custom",
+      "refersTo": "loop-control",
+      "description": "Pause/play over a demo loop, 12px from the bottom-right corner. Shows on hover, focus and while paused; always visible on touch.",
+      "html": "<div class=\"ds-loop\"><button class=\"ds-loop-btn\" aria-label=\"Pause\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"#1C1B19\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/></svg></button></div>",
+      "css": ".ds-loop{position:relative;width:280px;height:160px;border-radius:20px;background:#F4F3EF}.ds-loop-btn{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:12px;cursor:pointer;background:rgba(242,240,235,.92);box-shadow:0 1px 2px rgba(0,0,0,.12)}.ds-loop-btn:focus-visible{outline:2px solid #2C5A8C;outline-offset:2px}"
+    },
+    {
+      "name": "AI Layer Accordion",
+      "kind": "custom",
+      "refersTo": "accordion-stage",
+      "description": "Five verbs in large Lora; the open one shows its title and paragraph, the beige stage beside it shows the matching product card.",
+      "html": "<div class=\"ds-acc\"><ul class=\"ds-acc-list\"><li class=\"ds-acc-it on\"><button class=\"ds-acc-head\"><span class=\"ds-acc-verb\">Reads</span></button><div class=\"ds-acc-inner\"><strong>No extra work for the team</strong><p>Work stays in calls, mail and Teams. The layer reads along and recognises when something is decided. Confirming it takes one click.</p></div></li><li class=\"ds-acc-it\"><button class=\"ds-acc-head\"><span class=\"ds-acc-verb\">Summarises</span></button></li><li class=\"ds-acc-it\"><button class=\"ds-acc-head\"><span class=\"ds-acc-verb\">Compares</span></button></li></ul><div class=\"ds-acc-stage\"><div class=\"ds-acc-card\">Product card</div></div></div>",
+      "css": ".ds-acc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;font-family:'Work Sans', system-ui, sans-serif}.ds-acc-list{list-style:none;margin:0;padding:0}.ds-acc-head{all:unset;cursor:pointer;display:block;padding:10px 0 6px}.ds-acc-head:focus-visible{outline:2px solid #2C5A8C;outline-offset:4px;border-radius:6px}.ds-acc-verb{font:400 36px/1.1 'Lora', Georgia, serif;letter-spacing:-.01em;color:#8F8A81;transition:color .35s cubic-bezier(.22,1,.36,1)}.ds-acc-it.on .ds-acc-verb,.ds-acc-head:hover .ds-acc-verb{color:#1A1A1A}.ds-acc-inner strong{display:block;margin-top:4px;font-size:18px;font-weight:600;color:#1A1A1A}.ds-acc-inner p{margin:6px 0 14px;max-width:46ch;font-size:17px;line-height:1.55;color:rgba(30,30,30,.72)}.ds-acc-stage{background:#F4F3EF;border-radius:20px;padding:28px;min-height:200px;display:grid;place-items:center}.ds-acc-card{background:#fff;border-radius:12px;padding:24px 32px;box-shadow:0 0 0 1px rgba(0,0,0,.06);color:#6E6A63}"
     },
     {
       "name": "Architecture Panel",
@@ -407,14 +481,15 @@
   ],
   "narrative": {
     "northStar": "The Desk and the Engine Room",
-    "overview": "The page has two floors. The light view is the underwriter's desk: white paper, Lora headlines, real screens of the prototype set into calm beige frames, and a short paragraph beside each one saying what the AI prepares and what the underwriter decides. The dark view is the engine room underneath: the same story told on ink #1C1B19, with architecture drawings, curved strands between systems, and plain statements about what is read, what is stored, and what never leaves. Precise, calm and grounded; nothing glows, nothing gradients, nothing is decorated for its own sake.",
+    "overview": "The page has two floors. The light view is the underwriter's desk: white paper, Lora headlines, real recordings and screens of the prototype set into calm beige frames, and a short paragraph beside each one saying what the AI prepares and what the underwriter decides. The dark view is the engine room underneath: the same story told on ink #1C1B19, with architecture drawings, curved strands between systems, and plain statements about what is read, what is stored, and what never leaves. A view switch floating at the bottom of the screen moves the reader between floors; both floors end at the same call to action.\n\nThe system is precise, calm and grounded. Density is welcome because the reader is an underwriter who reads for hours; hierarchy, generous section spacing and capped line lengths keep it scannable. Colour is restrained: ink and paper carry the page, signal blue marks interaction and focus, and margin copper appears only where the AI wrote something. Nothing glows and nothing is decorated for its own sake. The only gradients are two quiet surface tints: the glass of the view switch and the charcoal sheen of the architecture panels. Neither carries colour.\n\nThis system rejects generic AI SaaS landing pages (gradients, glowing orbs, sparkle icons, \"revolutionize underwriting\" hype), consulting slide decks (Big-4 frameworks, 2x2 matrices, boxy corporate PowerPoint layouts), and corporate insurance websites (stock photos of handshakes and skylines, navy and gold, legal tone).\n\nThe page is generated: `src/page.canvas.html` (fixed 1440 px, inline styles from the design boards) is built into `index.html` by `tools/build_responsive.py`, which turns inline styles into classes and makes large type and spacing fluid. The main layout steps are 1024, 900 and 600 px; a few components have their own steps (1535 px section nav labels, 1100 px architecture rows, 720 px bar actions, 420 px wordmark). Tokens here describe the 1440 px source values; the build scales them down. Phone values are listed where they differ.",
     "keyCharacteristics": [
-      "Two floors, one story: light desk view and dark engine-room view, switched by a sticky bar.",
-      "Real artefacts carry the argument: prototype screenshots, loops and architecture drawings, all clickable to enlarge.",
+      "Two floors, one story: light desk view and dark engine-room view, switched by a floating control at the bottom edge.",
+      "Real artefacts carry the argument: recordings of the prototype as muted loops, screenshots and architecture drawings, all clickable to enlarge.",
       "Serif headlines (Lora 500) over a humanist sans body (Work Sans), mono only for figures and dates.",
       "Restrained colour: ink and paper, one interaction blue, copper reserved for the AI's own words.",
       "Flat surfaces, tonal layering and 1px rings; no drop shadows on the page itself.",
-      "Fluid type and spacing from a 1440 px source; grids collapse at 1024, 900 and 600 px."
+      "Fluid type and spacing from a 1440 px source; grids collapse at 1024, 900 and 600 px. On phones the page gets its own compact sizes (20px gutter, 34px buttons, 4:5 crops of the recordings).",
+      "Motion follows the story, one movement per kind of content: headlines get a soft focus pull, copy and cards rise in short staggers, prototype screens slide into their frame from the corner where they are cropped, architecture drawings open left to right, colour columns grow. Two signature moments: the goal statement rising line by line out of its masks, and the view switch, where the pressed pill grows into the next page's background. Nothing is hidden without the script, everything stands still under reduced motion, and content entering from above appears without motion."
     ],
     "rules": [
       {
@@ -429,7 +504,7 @@
       },
       {
         "name": "The Three Voices Rule",
-        "body": "Page text uses exactly three families: Lora, Work Sans, JetBrains Mono. Source Sans 3 and Newsreader stay inside product visuals; Bricolage stays in the wordmark. Any page-level UI in a fourth family is a leak to fix.",
+        "body": "Page text uses exactly three families: Lora, Work Sans, JetBrains Mono. Source Sans 3 and Newsreader stay inside product visuals; Bricolage stays in the wordmark. The one deliberate exception is the view switch, set in Source Sans 3 because it reads as a control of the product. Any other page-level UI in a fourth family is a leak to fix.",
         "section": "typography"
       },
       {
@@ -439,28 +514,31 @@
       },
       {
         "name": "The Flat Desk Rule",
-        "body": "No soft drop shadows on cards, figures or buttons. If something needs to sit higher, give it a different tone or a 1px ring.",
+        "body": "No soft drop shadows on cards, figures or buttons. If something needs to sit higher, give it a different tone or a 1px ring. Blur is reserved for the two controls that float over content.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep the line \"the AI prepares, the underwriter decides\" visible in every section: a copper element for what the AI made, a plain-ink sentence for what the person decides.",
-      "Do use 20px radius on every visual container, and 24 / 16 / 12px for panel, box and card inside drawings.",
-      "Do draw connector strands as curves. Right-angle connectors are prohibited.",
-      "Do hold body text at 4.5:1 or better in both views: Muted Text (#1E1E1E at 72%) on white, Engine Muted (#F2F0EB at 66%) on ink. Never lighter.",
-      "Do pair every state colour (rust, green, ochre) with a word or icon.",
-      "Do edit src/page.canvas.html and rebuild; never hand-edit index.html.",
-      "Do use real-shaped figures and names (96 hours, SRCC sublimit, Nordhang Property Cat XL Layer 2), all fictional except Swiss Re."
+      "**Do** keep the line \"the AI prepares, the underwriter decides\" visible in every section: a copper element for what the AI made, a plain-ink sentence for what the person decides.",
+      "**Do** use 20px radius on every visual container, and 24 / 16 / 12px for panel, box and card inside drawings.",
+      "**Do** draw connector strands as curves. Right-angle connectors are prohibited.",
+      "**Do** hold body text at 4.5:1 or better in both views: Muted Text (#1E1E1E at 72%) on white, Engine Muted (#F2F0EB at 66%) on ink. Never lighter.",
+      "**Do** pair every state colour (rust, green, ochre) with a word or icon.",
+      "**Do** edit `src/page.canvas.html` and rebuild; never hand-edit `index.html`.",
+      "**Do** use real-shaped figures and names (96 hours, SRCC sublimit, Nordhang Property Cat XL Layer 2), all fictional except Swiss Re.",
+      "**Do** check every change at 375 px: one-line goal statement lines, 4:5 crops showing the right part of the screen, the bottom switch not covering text, tap areas at 44px.",
+      "**Do** give every loop a pause control and let it rest under reduced motion."
     ],
     "donts": [
-      "Don't look like a generic AI SaaS landing page: no gradients, glowing orbs, sparkle icons or \"revolutionize underwriting\" hype. The orb in the drawings is a status mark, not a hero.",
-      "Don't look like a consulting slide deck: no Big-4 frameworks, 2x2 matrices or boxy corporate PowerPoint layouts.",
-      "Don't look like a corporate insurance website: no stock photos of handshakes and skylines, no navy and gold, no legal tone.",
-      "Don't use Margin Copper for anything a person wrote, or for TMC branding, buttons or decoration.",
-      "Don't add drop shadows to cards, figures or buttons; use tone or a 1px ring.",
-      "Don't introduce a fourth page font, or use JetBrains Mono for anything that is not a number or a date.",
-      "Don't put uppercase tracked kickers above every section heading; labels belong in meta rows and drawings.",
-      "Don't use em dashes or emojis in any copy."
+      "**Don't** look like a generic AI SaaS landing page: no colourful gradients, glowing orbs, sparkle icons or \"revolutionize underwriting\" hype. The two neutral surface tints (switch glass, panel sheen) are the only gradients allowed. The orb in the drawings is a status mark, not a hero.",
+      "**Don't** look like a consulting slide deck: no Big-4 frameworks, 2x2 matrices or boxy corporate PowerPoint layouts.",
+      "**Don't** look like a corporate insurance website: no stock photos of handshakes and skylines, no navy and gold, no legal tone.",
+      "**Don't** use Margin Copper for anything a person wrote, or for TMC branding, buttons or decoration.",
+      "**Don't** add drop shadows to cards, figures or buttons; use tone or a 1px ring.",
+      "**Don't** blow buttons up on phones; they follow the 34px top bar button, not the 48px desktop size.",
+      "**Don't** introduce a fourth page font, or use JetBrains Mono for anything that is not a number or a date.",
+      "**Don't** put uppercase tracked kickers above every section heading; labels belong in meta rows and drawings.",
+      "**Don't** use em dashes or emojis in any copy."
     ]
   }
 }
